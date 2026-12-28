@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Szkoła podstawowa nr 2 im. Mikołaja Kopernika w Czersku</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====================== LOGIN ====================== -->
+  <div id="loginView" class="login-view">
+    <div class="login-photo">
+      <img src="Images/szkola.webp" alt="">
+      <div class="login-photo-fade"></div>
+    </div>
+    <div class="login-panel">
+      <h1 class="login-title">Szkoła podstawowa nr 2<br>im. Mikołaja Kopernika w Czersku</h1>
+      <form id="loginForm" autocomplete="off">
+        <label for="passwordInput">Wpisz hasło</label>
+        <input type="password" id="passwordInput" autocomplete="current-password" required>
+        <label class="checkbox-row">
+          <input type="checkbox" id="rememberMe">
+          <span>Zapamiętaj mnie</span>
+        </label>
+        <button type="submit" class="btn-primary">Zaloguj</button>
+        <p class="login-error" id="loginError"></p>
+      </form>
+      <p class="login-footer">Ta szkoła nie istnieje</p>
+    </div>
+  </div>
+
+  <!-- ====================== MAIN ====================== -->
+  <div id="mainView" class="main-view hidden">
+
+    <header class="site-header">
+      <img src="Images/szkola.webp" alt="" class="header-bg">
+      <div class="header-fade"></div>
+      <div class="header-top">
+        <div class="school-id">
+          <img src="Images/logo.webp" alt="Logo szkoły" class="school-logo">
+          <div class="school-name">
+            <span>Szkoła podstawowa nr 2<br>im. Mikołaja Kopernika w Czersku</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="dziennik" role="tab">Dziennik elektroniczny</button>
+      <button class="tab" data-tab="wpisy" role="tab">Wpisy</button>
+      <button class="tab" data-tab="konkursy" role="tab">Konkursy i wygrany</button>
+      <button class="tab" data-tab="wywiadowki" role="tab">Wywiadówki</button>
+      <button class="tab" data-tab="dane" role="tab">Dane szkoły</button>
+    </nav>
+
+    <main class="workspace">
+
+      <section id="tab-dziennik" class="tab-panel active">
+        <div class="panel-header"><h2>Dziennik elektroniczny</h2></div>
+        <p class="empty">Moduł dziennika elektronicznego nie jest częścią tej demonstracji.</p>
+      </section>
+
+      <section id="tab-wpisy" class="tab-panel">
+        <div class="panel-header"><h2>Wpisy</h2></div>
+        <div id="wpisyList"></div>
+      </section>
+
+      <section id="tab-konkursy" class="tab-panel">
+        <div class="panel-header"><h2>Konkursy i wygrany</h2></div>
+        <div id="konkursyList" class="tiles"></div>
+      </section>
+
+      <section id="tab-wywiadowki" class="tab-panel">
+        <div class="panel-header"><h2>Wywiadówki</h2></div>
+        <div id="wywiadowkiList"></div>
+      </section>
+
+      <section id="tab-dane" class="tab-panel">
+        <div class="panel-header"><h2>Dane szkoły</h2></div>
+
+        <div class="school-info-block">
+          <h3>Pełna nazwa</h3>
+          <p>Szkoła podstawowa nr 2 im. Mikołaja Kopernika w Czersku</p>
+        </div>
+
+        <div class="school-info-block">
+          <h3>Hymn szkoły</h3>
+          <div class="hymn-text">
+W Czersku nad Wisłą, w murach tej szkoły,<br>
+Patron Kopernik czuwa nad nami.<br>
+Uczymy się pilnie, rośniemy w siłę,<br>
+By służyć Ojczyźnie i ludziom z oddaniem.<br><br>
+Refren:<br>
+Szkoło nasza, dom nasz drogi,<br>
+Pełna wiedzy, pełna troski.<br>
+Niechaj zawsze w sercach trwa<br>
+Miłość do nauki i do prawd.<br><br>
+Gwiazdy i planety, księgi i mapy,<br>
+Otwierają przed nami świata tajemnice.<br>
+Z ciekawością patrzymy w niebo,<br>
+Jak nasz patron — w gwiazd blask.
+          </div>
+        </div>
+
+        <div class="school-info-block">
+          <h3>Nauczyciele</h3>
+          <button class="btn-small" id="addTeacherBtn" style="margin-bottom:0.75rem;">Dodaj nauczyciela</button>
+          <div id="teacherList" class="teacher-list"></div>
+        </div>
+
+        <p class="demo-note">To tylko demonstracja to nie jest prawdziwa szkola</p>
+      </section>
+
+    </main>
+
+    <button id="fab" class="fab" aria-label="Dodaj">+</button>
+  </div>
+
+  <div id="modalRoot"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
