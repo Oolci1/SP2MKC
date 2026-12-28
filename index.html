@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- ====================== LOGIN ====================== -->
   <div id="loginView" class="login-view">
     <div class="login-photo">
       <img src="Images/szkola.webp" alt="">
@@ -30,7 +29,6 @@
     </div>
   </div>
 
-  <!-- ====================== MAIN ====================== -->
   <div id="mainView" class="main-view hidden">
 
     <header class="site-header">
@@ -57,8 +55,19 @@
     <main class="workspace">
 
       <section id="tab-dziennik" class="tab-panel active">
-        <div class="panel-header"><h2>Dziennik elektroniczny</h2></div>
-        <p class="empty">Moduł dziennika elektronicznego nie jest częścią tej demonstracji.</p>
+        <div class="panel-header">
+          <h2>Dziennik elektroniczny</h2>
+          <a class="btn-small" href="https://classdobo.onrender.com/" target="_blank" rel="noopener">Otwórz w nowej karcie</a>
+        </div>
+        <div class="dziennik-wrap">
+          <iframe
+            id="dziennikFrame"
+            class="dziennik-frame"
+            data-src="https://classdobo.onrender.com/"
+            title="Dziennik elektroniczny"
+            loading="lazy">
+          </iframe>
+        </div>
       </section>
 
       <section id="tab-wpisy" class="tab-panel">
