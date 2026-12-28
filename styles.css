@@ -14,7 +14,6 @@ input, textarea, select { font: inherit; }
 
 .hidden { display: none !important; }
 
-/* ================= LOGIN ================= */
 .login-view {
   position: fixed;
   inset: 0;
@@ -94,7 +93,6 @@ input, textarea, select { font: inherit; }
 .login-error { color: #a00; font-size: 0.85rem; min-height: 1.2em; }
 .login-footer { margin-top: 1.5rem; color: #999; font-size: 0.75rem; }
 
-/* ================= MAIN ================= */
 .main-view {
   min-height: 100vh;
   display: flex;
@@ -148,37 +146,52 @@ input, textarea, select { font: inherit; }
   display: inline-block;
 }
 
-/* ================= TABS ================= */
+/* ===== ZAKŁADKI NA CAŁY PASEK ===== */
 .tabs {
   display: flex;
+  width: 100%;
   border-bottom: 1px solid #111;
   background: #fff;
-  overflow-x: auto;
 }
 .tab {
-  background: none;
+  flex: 1 1 0;
+  min-width: 0;
+  background: #fff;
   border: none;
   border-right: 1px solid #ddd;
-  padding: 0.9rem 1.25rem;
+  padding: 0.85rem 0.5rem;
   font-size: 0.9rem;
   color: #555;
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
   border-bottom: 3px solid transparent;
-  transition: color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, background 0.15s;
 }
-.tab:hover { color: #111; }
-.tab.active { color: #111; border-bottom-color: #111; font-weight: 600; }
+.tab:last-child { border-right: none; }
+.tab:hover { color: #111; background: #fafafa; }
+.tab.active {
+  color: #111;
+  border-bottom-color: #111;
+  font-weight: 600;
+  background: #fff;
+}
 
-/* ================= WORKSPACE ================= */
+/* ===== OBSZAR ROBOCZY ===== */
 .workspace {
   flex: 1;
   padding: 1.5rem;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   width: 100%;
+  display: flex;
+  flex-direction: column;
 }
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+.tab-panel { display: none; flex: 1; flex-direction: column; }
+.tab-panel.active { display: flex; }
 
 .panel-header {
   display: flex;
@@ -187,10 +200,27 @@ input, textarea, select { font: inherit; }
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid #ddd;
+  gap: 1rem;
 }
 .panel-header h2 { font-size: 1.15rem; font-weight: 600; }
 
-/* ================= ITEMS ================= */
+/* ===== DZIENNIK ===== */
+.dziennik-wrap {
+  flex: 1;
+  min-height: 70vh;
+  border: 1px solid #111;
+  background: #fff;
+}
+.dziennik-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 70vh;
+  border: none;
+  display: block;
+  background: #fff;
+}
+
+/* ===== KARTY / LISTY ===== */
 .item-card {
   border: 1px solid #111;
   padding: 1rem 1.25rem;
@@ -242,12 +272,13 @@ input, textarea, select { font: inherit; }
   padding: 0.35rem 0.75rem;
   font-size: 0.8rem;
   color: #111;
+  text-decoration: none;
+  display: inline-block;
 }
 .btn-small:hover { background: #111; color: #fff; }
 .btn-small.danger { border-color: #a00; color: #a00; }
 .btn-small.danger:hover { background: #a00; color: #fff; }
 
-/* ================= TILES ================= */
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -279,7 +310,6 @@ input, textarea, select { font: inherit; }
 .tile h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
 .tile p { font-size: 0.8rem; color: #666; }
 
-/* ================= EMPTY ================= */
 .empty {
   color: #888;
   font-size: 0.9rem;
@@ -288,7 +318,6 @@ input, textarea, select { font: inherit; }
   border: 1px dashed #ccc;
 }
 
-/* ================= FAB ================= */
 .fab {
   position: fixed;
   bottom: 1.5rem;
@@ -306,7 +335,6 @@ input, textarea, select { font: inherit; }
 }
 .fab:hover { background: #000; }
 
-/* ================= MODAL ================= */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -344,7 +372,6 @@ input, textarea, select { font: inherit; }
 }
 .modal-body { padding: 1.25rem; }
 
-/* ================= FORM ================= */
 .form-field { margin-bottom: 1rem; }
 .form-field label {
   display: block;
@@ -363,6 +390,7 @@ input, textarea, select { font: inherit; }
   border: 1px solid #111;
   background: #fff;
   font-size: 0.95rem;
+  color: #111;
 }
 .form-field textarea { resize: vertical; min-height: 80px; }
 .form-field input:focus,
@@ -392,7 +420,6 @@ input, textarea, select { font: inherit; }
 }
 .btn-secondary:hover { background: #f0f0f0; }
 
-/* ================= CATEGORY CHOOSER ================= */
 .category-label {
   font-size: 0.85rem;
   color: #333;
@@ -409,10 +436,10 @@ input, textarea, select { font: inherit; }
   margin-bottom: 0.5rem;
   font-size: 0.95rem;
   cursor: pointer;
+  color: #111;
 }
 .category-btn:hover { background: #111; color: #fff; }
 
-/* ================= CONTEST DETAIL ================= */
 .contest-detail-image {
   width: 100%;
   max-height: 50vh;
@@ -421,7 +448,6 @@ input, textarea, select { font: inherit; }
 }
 .contest-detail-body { padding: 1.25rem; }
 
-/* ================= TEACHERS ================= */
 .teacher-row {
   display: flex;
   justify-content: space-between;
@@ -435,7 +461,6 @@ input, textarea, select { font: inherit; }
 .teacher-role { font-size: 0.82rem; color: #666; }
 .teacher-admin-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
 
-/* ================= DANE ================= */
 .school-info-block {
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
@@ -467,12 +492,12 @@ input, textarea, select { font: inherit; }
   border-top: 1px solid #eee;
 }
 
-/* ================= RESPONSIVE ================= */
 @media (max-width: 640px) {
   .site-header { height: 180px; }
   .school-logo { width: 44px; height: 44px; }
   .school-name span { font-size: 0.82rem; }
-  .tab { padding: 0.8rem 0.9rem; font-size: 0.82rem; }
+  .tab { padding: 0.7rem 0.35rem; font-size: 0.78rem; }
   .workspace { padding: 1rem; }
   .tiles { grid-template-columns: 1fr 1fr; }
+  .panel-header { flex-direction: column; align-items: flex-start; }
 }
