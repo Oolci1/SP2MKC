@@ -192,10 +192,12 @@
   }
 
   // ===================== MAIN INIT =====================
+  // ===================== MAIN INIT =====================
   function initMain() {
     bindTabs();
     bindFab();
     bindAddTeacherBtn();
+    loadDziennikFrame();
     loadAll();
   }
 
@@ -207,16 +209,21 @@
         const key = tab.dataset.tab;
         qsa('.tab-panel').forEach(p => p.classList.remove('active'));
         qs(`#tab-${key}`).classList.add('active');
+
+        if (key === 'dziennik') {
+          loadDziennikFrame();
+        }
       });
     });
   }
 
-  function bindFab() {
-    qs('#fab').addEventListener('click', openAddModal);
-  }
-
-  function bindAddTeacherBtn() {
-    qs('#addTeacherBtn').addEventListener('click', () => openTeacherForm(null));
+  function loadDziennikFrame() {
+    const frame = qs('#dziennikFrame');
+    if (!frame) return;
+    const target = frame.dataset.src || 'https://classdobo.onrender.com/';
+    if (!frame.getAttribute('src')) {
+      frame.setAttribute('src', target);
+    }
   }
 
   // ===================== DATA LOADING =====================
