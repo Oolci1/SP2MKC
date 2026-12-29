@@ -226,6 +226,11 @@
     }
   }
 
+  function bindFab() {
+    const button = qs('#fab');
+    if (button) button.addEventListener('click', openAddModal);
+  }
+
   // ===================== DATA LOADING =====================
   async function loadAll() {
     try {
