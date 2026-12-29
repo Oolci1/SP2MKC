@@ -231,6 +231,11 @@
     if (button) button.addEventListener('click', openAddModal);
   }
 
+  function bindAddTeacherBtn() {
+    const button = qs('#addTeacherBtn');
+    if (button) button.addEventListener('click', () => openTeacherForm(null));
+  }
+
   // ===================== DATA LOADING =====================
   async function loadAll() {
     try {
